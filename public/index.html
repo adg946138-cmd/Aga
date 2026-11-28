@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Canara Live Payment Monitor</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header><div><p class="eyebrow">PRIVATE DASHBOARD</p><h1>Canara Live Monitor</h1><p class="muted">Gmail IMAP IDLE · Live payment alerts</p></div><span id="connection" class="pill off">Disconnected</span></header>
+    <section id="loginCard" class="card">
+      <h2>Dashboard Login</h2><form id="loginForm"><label>Dashboard Password<input id="dashboardPassword" type="password" autocomplete="current-password" required></label><button>Login</button></form>
+    </section>
+    <section id="appPanel" hidden>
+      <section class="card">
+        <div class="sectionHead"><h2>Gmail Connection</h2><button id="logoutBtn" class="secondary">Logout</button></div>
+        <form id="connectForm">
+          <label>Gmail ID<input id="gmail" type="email" placeholder="yourname@gmail.com" autocomplete="off" required></label>
+          <label>Google App Password<input id="appPassword" type="password" placeholder="16-character App Password" autocomplete="new-password" required></label>
+          <p class="hint">App Password सिर्फ HTTPS Dashboard से भेजा जाता है। यह Browser में Save नहीं होता। सर्वर Restart होने पर दोबारा Connect करना होगा।</p>
+          <button id="connectBtn">Connect Gmail</button>
+        </form>
+        <p id="message" class="message" role="status"></p>
+      </section>
+      <section class="stats"><div class="stat card"><small>Connection</small><strong id="statusText">Disconnected</strong></div><div class="stat card"><small>Visible payments</small><strong id="count">0</strong></div></section>
+      <section class="card"><div class="sectionHead"><h2>Recent Credits</h2><small class="muted">RAM only · Last 50</small></div><div id="transactions" class="transactions"><p class="muted">अभी कोई नया पेमेंट नहीं मिला।</p></div></section>
+      <p class="foot">यह ईमेल अलर्ट मॉनिटर है, बैंक का आधिकारिक payment verification नहीं। महत्वपूर्ण भुगतान बैंक/UPI रिकॉर्ड से verify करें।</p>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js" defer></script>
+</body></html>
